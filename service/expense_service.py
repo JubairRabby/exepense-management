@@ -12,7 +12,8 @@ class ExpenseService:
             description=expense.description,
             expense=expense.expense
         )
-        self.repository.add_expense(expense_model)
+        db_obj=self.repository.add_expense(expense_model)
+        return ExpenseResponse.model_validate(db_obj)
 
 
     def update_expense(self, id: int, expense: ExpenseCreate):
@@ -44,20 +45,16 @@ class ExpenseService:
         if expenses is None:
             return None
 
-        response_list=[]
-        for expense in expenses:
-            response_list.append(ExpenseResponse.model_validate(expense))
-
-        return response_list
-
-    def get_all_expense(self):
-        expenses = self.repository.get_all_expense()
-
+        return ExpenseResponse.model_validate(expenses)
+        #
         # response_list=[]
         # for expense in expenses:
         #     response_list.append(ExpenseResponse.model_validate(expense))
         #
         # return response_list
+
+    def get_all_expense(self):
+        expenses = self.repository.get_all_expense()
 
         return [
             ExpenseResponse.model_validate(expense)

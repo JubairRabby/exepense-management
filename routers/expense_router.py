@@ -17,13 +17,13 @@ def get_all_expense():
 @router.post( "",status_code=status.HTTP_201_CREATED)
 def add_expense(expense: ExpenseCreate):
     service = ExpenseService()
-    service.add_expense(expense)
+    return service.add_expense(expense)
 
 
 @router.put("/{id}",status_code=status.HTTP_202_ACCEPTED)
 def update_expense(id: int, expense: ExpenseCreate):
     service = ExpenseService()
-    service.update_expense(id, expense)
+    return service.update_expense(id, expense)
 
 @router.get("/largest")
 def get_largest_expense():

@@ -9,10 +9,14 @@ class ExpenseRepository:
     def add_expense(self, expense: PersonalExpense):
         self.connection.add(expense)
         self.connection.commit()
+        self.connection.refresh(expense)
+        return expense
 
     def update_expense(self, expense: PersonalExpense):
         self.connection.merge(expense)
         self.connection.commit()
+        self.connection.refresh(expense)
+        return expense
 
     def get_expense_by_id(self, id: int):
         return self.connection.query(PersonalExpense).filter(PersonalExpense.id== id).first()
@@ -23,7 +27,7 @@ class ExpenseRepository:
 
     def get_largest_expense(self):
         expense = (
-        self.connection.query(PersonalExpense).order_by(PersonalExpense.expense.desc()))
+        self.connection.query(PersonalExpense).order_by(PersonalExpense.expense.desc()).first())
         return expense
 
     def get_all_expense(self):
